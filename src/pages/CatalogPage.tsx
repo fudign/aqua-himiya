@@ -1,6 +1,6 @@
 import { useState, useMemo, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { ArrowRight, ShoppingCart, Info, Beaker, Filter, Droplet, Settings, Package, ChevronLeft, Search } from 'lucide-react';
+import { ShoppingCart, Info, Beaker, Filter, Droplet, Settings, Package, ChevronLeft, Search } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { products } from '@/data/products';
 

@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState, useMemo, useCallback, memo } from 'react';
+import { useEffect, useRef, useState, useMemo } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { ArrowRight, ShoppingCart, Info, Beaker, Filter, Droplet, Settings, Package } from 'lucide-react';
 import { Button } from '@/components/ui/button';

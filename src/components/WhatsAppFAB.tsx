@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react';
+import { useState } from 'react';
 
 // WhatsApp SVG Icon
 const WhatsAppIcon = () => (
@@ -8,7 +8,7 @@ const WhatsAppIcon = () => (
 );
 
 export default function WhatsAppFAB() {
-  const [isVisible, setIsVisible] = useState(true);
+  const [isVisible] = useState(true);
 
   const handleClick = () => {
     const phoneNumber = '79999999999';

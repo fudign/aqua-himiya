@@ -37,6 +37,7 @@ export default function ProductPage() {
   }, []);
 
   const handleWhatsAppOrder = () => {
+    if (!product) return;
     if (!whatsappNumber) {
       alert('Номер WhatsApp не настроен. Обратитесь к администратору.');
       return;

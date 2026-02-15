@@ -6,7 +6,7 @@ import { Edit, Trash2 } from 'lucide-react';
 
 const AdminCategories = () => {
   const navigate = useNavigate();
-  const [categories, setCategories] = useState(initialCategories);
+  const [categories] = useState(initialCategories);
 
   useEffect(() => {
     const isAuth = localStorage.getItem('adminAuth');
