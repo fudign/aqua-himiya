@@ -47,11 +47,18 @@ export default function Hero() {
     loadImage(1);
 
     // Load rest of frames
-    requestIdleCallback(() => {
+    // Use setTimeout as fallback for requestIdleCallback
+    const loadRemainingFrames = () => {
       for (let i = 2; i <= TOTAL_FRAMES; i++) {
         loadImage(i);
       }
-    }, { timeout: 1000 });
+    };
+
+    if ('requestIdleCallback' in window) {
+      requestIdleCallback(loadRemainingFrames, { timeout: 1000 });
+    } else {
+      setTimeout(loadRemainingFrames, 100);
+    }
 
     setImages(loadedImages);
   }, []);
