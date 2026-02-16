@@ -20,7 +20,11 @@ export default function Catalog() {
   const [isVisible, setIsVisible] = useState(false);
   const [activeCategory, setActiveCategory] = useState('all');
   const [whatsappNumber, setWhatsappNumber] = useState('');
-  const [products, setProducts] = useState<Product[]>([]);
+  const [products, setProducts] = useState<Product[]>(() => {
+    // Инициализируем товары сразу при создании компонента
+    const savedProducts = localStorage.getItem('adminProducts');
+    return savedProducts ? JSON.parse(savedProducts) : initialProducts;
+  });
   const sectionRef = useRef<HTMLElement>(null);
 
   // Embla Carousel setup
@@ -59,14 +63,6 @@ export default function Catalog() {
   }, []);
 
   useEffect(() => {
-    // Загружаем товары из localStorage или используем начальные
-    const savedProducts = localStorage.getItem('adminProducts');
-    if (savedProducts) {
-      setProducts(JSON.parse(savedProducts));
-    } else {
-      setProducts(initialProducts);
-    }
-
     // Загружаем номер WhatsApp из настроек
     const settings = localStorage.getItem('siteSettings');
     if (settings) {
