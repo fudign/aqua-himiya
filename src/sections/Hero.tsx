@@ -216,23 +216,23 @@ export default function Hero() {
         className="relative min-h-screen flex items-center justify-center overflow-hidden"
         style={{ zIndex: 1 }}
       >
-        <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-32 text-center">
+        <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 sm:py-24 md:py-32 text-center">
           <div
             className={`transition-all duration-1000 ${
               isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10'
             }`}
             style={{ transitionDelay: '0.3s' }}
           >
-            <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/10 backdrop-blur-sm border border-white/20 mb-8 hover:bg-white/20 transition-all duration-300 hover:scale-105">
+            <div className="inline-flex items-center gap-2 px-3 sm:px-4 py-1.5 sm:py-2 rounded-full bg-white/10 backdrop-blur-sm border border-white/20 mb-6 sm:mb-8 hover:bg-white/20 transition-all duration-300 hover:scale-105">
               <span className="w-2 h-2 rounded-full bg-aqua-light animate-pulse-glow" />
-              <span className="text-white/90 text-sm font-medium">
+              <span className="text-white/90 text-xs sm:text-sm font-medium">
                 Профессиональные решения для бассейнов
               </span>
             </div>
           </div>
 
           <h1
-            className={`text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-bold text-white leading-tight mb-6 transition-all duration-1000 ${
+            className={`text-3xl sm:text-4xl md:text-5xl lg:text-6xl xl:text-7xl font-bold text-white leading-tight mb-4 sm:mb-6 px-2 sm:px-0 transition-all duration-1000 ${
               isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10'
             }`}
             style={{ transitionDelay: '0.5s' }}
@@ -245,14 +245,12 @@ export default function Hero() {
           </h1>
 
           <p
-            className={`text-lg sm:text-xl text-white/80 max-w-2xl mx-auto mb-10 transition-all duration-1000 ${
+            className={`text-base sm:text-lg md:text-xl text-white/80 max-w-2xl mx-auto mb-8 sm:mb-10 px-4 sm:px-0 transition-all duration-1000 ${
               isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10'
             }`}
             style={{ transitionDelay: '0.7s' }}
           >
-            Комплексные решения для чистоты и безопасности воды.
-            Официальные поставщики, сертифицированная продукция,
-            доставка по всей стране.
+            Предоставляем услуги по уходу за вашим бассейном
           </p>
 
           <div
@@ -264,17 +262,17 @@ export default function Hero() {
             <Button
               size="lg"
               onClick={() => scrollToSection('#catalog')}
-              className="gap-2 bg-white text-aqua-primary hover:bg-white/90 px-8 py-6 text-lg font-semibold rounded-xl shadow-glow-lg transition-all hover:scale-105"
+              className="gap-2 bg-white text-aqua-primary hover:bg-white/90 px-6 sm:px-8 py-3 sm:py-6 text-base sm:text-lg font-semibold rounded-xl shadow-glow-lg transition-all hover:scale-105 min-h-[44px] w-full sm:w-auto"
             >
               Перейти в каталог
-              <ArrowRight className="w-5 h-5" />
+              <ArrowRight className="w-4 h-4 sm:w-5 sm:h-5" />
             </Button>
 
             <Button
               size="lg"
               variant="outline"
               onClick={() => scrollToSection('#footer')}
-              className="gap-2 bg-white/10 backdrop-blur-sm text-white border-white/30 hover:bg-white/20 px-8 py-6 text-lg font-semibold rounded-xl transition-all hover:scale-105"
+              className="gap-2 bg-white/10 backdrop-blur-sm text-white border-white/30 hover:bg-white/20 px-6 sm:px-8 py-3 sm:py-6 text-base sm:text-lg font-semibold rounded-xl transition-all hover:scale-105 min-h-[44px] w-full sm:w-auto"
             >
               Получить консультацию
             </Button>
@@ -282,7 +280,7 @@ export default function Hero() {
 
           {/* Stats */}
           <div
-            className={`grid grid-cols-2 md:grid-cols-4 gap-6 mt-16 max-w-3xl mx-auto transition-all duration-1000 ${
+            className={`grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4 md:gap-6 mt-12 sm:mt-16 max-w-3xl mx-auto px-2 sm:px-0 transition-all duration-1000 ${
               isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10'
             }`}
             style={{ transitionDelay: '1.1s' }}
@@ -295,25 +293,25 @@ export default function Hero() {
             ].map((stat, index) => (
               <div
                 key={index}
-                className="text-center p-4 rounded-2xl bg-white/5 backdrop-blur-sm border border-white/10 hover:bg-white/10 hover:scale-110 transition-all duration-300 cursor-default group"
+                className="text-center p-3 sm:p-4 rounded-xl sm:rounded-2xl bg-white/5 backdrop-blur-sm border border-white/10 hover:bg-white/10 hover:scale-105 sm:hover:scale-110 transition-all duration-300 cursor-default group"
               >
-                <div className="text-2xl sm:text-3xl font-bold text-white mb-1 group-hover:text-aqua-light transition-colors">
+                <div className="text-xl sm:text-2xl md:text-3xl font-bold text-white mb-1 group-hover:text-aqua-light transition-colors">
                   {stat.value}
                 </div>
-                <div className="text-sm text-white/70">{stat.label}</div>
+                <div className="text-xs sm:text-sm text-white/70">{stat.label}</div>
               </div>
             ))}
           </div>
         </div>
 
         {/* Scroll indicator */}
-        <div className="absolute bottom-8 left-1/2 -translate-x-1/2 z-10">
+        <div className="absolute bottom-4 sm:bottom-8 left-1/2 -translate-x-1/2 z-10">
           <button
             onClick={() => scrollToSection('#benefits')}
-            className="flex flex-col items-center gap-2 text-white/60 hover:text-white transition-colors"
+            className="flex flex-col items-center gap-1 sm:gap-2 text-white/60 hover:text-white transition-colors min-h-[44px] px-4"
           >
-            <span className="text-sm">Листайте вниз</span>
-            <ChevronDown className="w-5 h-5 animate-bounce" />
+            <span className="text-xs sm:text-sm">Листайте вниз</span>
+            <ChevronDown className="w-4 h-4 sm:w-5 sm:h-5 animate-bounce" />
           </button>
         </div>
       </section>

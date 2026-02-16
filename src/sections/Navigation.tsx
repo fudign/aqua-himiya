@@ -43,20 +43,20 @@ const Navigation = () => {
         <div className="container mx-auto px-4 sm:px-6 lg:px-8 xl:px-12">
           <div className="flex items-center justify-between">
             {/* Logo */}
-            <a 
-              href="#hero" 
+            <a
+              href="#hero"
               onClick={(e) => { e.preventDefault(); scrollToSection('#hero'); }}
-              className="flex items-center gap-2"
+              className="flex items-center gap-3"
             >
-              <div className={`w-10 h-10 rounded-lg flex items-center justify-center transition-colors ${
+              <div className={`w-16 h-16 rounded-xl flex items-center justify-center transition-colors ${
                 isScrolled
                   ? 'bg-gradient-to-br from-[#294D61] to-[#3a6a82]'
                   : 'bg-gradient-to-br from-[#3a6a82] to-[#5a8ba8]'
               }`}>
-                <Droplets className="w-6 h-6 text-white" />
+                <Droplets className="w-10 h-10 text-white" />
               </div>
               <div>
-                <span className={`text-lg font-bold transition-colors ${
+                <span className={`text-2xl font-bold transition-colors ${
                   isScrolled ? 'text-[#294D61]' : 'text-white'
                 }`}>
                   AquaPool

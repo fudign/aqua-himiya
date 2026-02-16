@@ -1,8 +1,9 @@
-import { useEffect, useRef, useState, useMemo } from 'react';
+import { useEffect, useRef, useState, useMemo, useCallback } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { ArrowRight, ShoppingCart, Info, Beaker, Filter, Droplet, Settings, Package } from 'lucide-react';
+import { ArrowRight, ShoppingCart, Info, Beaker, Filter, Droplet, Settings, Package, ChevronLeft, ChevronRight } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { products } from '@/data/products';
+import useEmblaCarousel from 'embla-carousel-react';
 
 const categories = [
   { id: 'all', name: 'Все товары', icon: Package },
@@ -19,6 +20,20 @@ export default function Catalog() {
   const [activeCategory, setActiveCategory] = useState('all');
   const [whatsappNumber, setWhatsappNumber] = useState('');
   const sectionRef = useRef<HTMLElement>(null);
+
+  // Embla Carousel setup
+  const [emblaRef, emblaApi] = useEmblaCarousel({
+    align: 'start',
+    loop: false,
+    slidesToScroll: 1,
+    breakpoints: {
+      '(min-width: 640px)': { slidesToScroll: 1 },
+      '(min-width: 1024px)': { slidesToScroll: 1 },
+    }
+  });
+
+  const scrollPrev = useCallback(() => emblaApi?.scrollPrev(), [emblaApi]);
+  const scrollNext = useCallback(() => emblaApi?.scrollNext(), [emblaApi]);
 
   useEffect(() => {
     const observer = new IntersectionObserver(
@@ -77,13 +92,13 @@ export default function Catalog() {
     <section
       id="catalog"
       ref={sectionRef}
-      className="relative py-20 lg:py-28"
+      className="relative py-16 sm:py-20 lg:py-28"
       style={{ zIndex: 10 }}
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Simplified header container for better scroll performance */}
         <div
-          className="relative overflow-hidden rounded-[3rem] p-10 mb-10 border-2 border-white/30 shadow-xl"
+          className="relative overflow-hidden rounded-[2rem] sm:rounded-[3rem] p-6 sm:p-8 lg:p-10 mb-8 sm:mb-10 border-2 border-white/30 shadow-xl"
           style={{
             background: 'linear-gradient(145deg, rgba(255, 255, 255, 0.25), rgba(255, 255, 255, 0.1))',
             boxShadow: '0 8px 32px 0 rgba(0, 0, 0, 0.2)',
@@ -92,24 +107,34 @@ export default function Catalog() {
 
           {/* Section Header */}
           <div
-            className={`relative z-10 text-center mb-8 transition-all duration-700 ${
+            className={`relative z-10 text-center mb-6 sm:mb-8 transition-all duration-700 ${
               isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'
             }`}
           >
-            <span className="inline-block px-5 py-2 rounded-full bg-white/25 text-white text-sm font-bold mb-6 border border-white/40 shadow-lg">
+            <span className="inline-block px-4 sm:px-5 py-1.5 sm:py-2 rounded-full bg-white/25 text-white text-xs sm:text-sm font-bold mb-4 sm:mb-6 border border-white/40 shadow-lg">
               Каталог продукции
             </span>
-            <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold text-white mb-4 drop-shadow-2xl" style={{ textShadow: '0 4px 20px rgba(0,0,0,0.3)' }}>
-              Продукция <span className="text-white drop-shadow-2xl">для вашего бассейна</span>
+            <h2 className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-bold text-white mb-3 sm:mb-4 px-2 sm:px-0 drop-shadow-2xl" style={{ textShadow: '0 4px 20px rgba(0,0,0,0.3)' }}>
+              <span className="block mb-2">Кристально чистая вода -</span>
+              <span className="text-white drop-shadow-2xl bg-gradient-to-r from-aqua-light to-aqua-bright bg-clip-text text-transparent" style={{ WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent' }}>это просто!</span>
             </h2>
-            <p className="text-lg text-white/95 max-w-2xl mx-auto font-medium drop-shadow-lg">
-              Широкий ассортимент химии и оборудования от ведущих мировых брендов
+            <p className="text-base sm:text-lg text-white/95 max-w-2xl mx-auto font-medium drop-shadow-lg px-4 sm:px-0 mb-6">
+              Все необходимое для ухода за вашим бассейном в одном месте
             </p>
+
+            {/* CTA Button */}
+            <button
+              onClick={() => navigate('/catalog')}
+              className="inline-flex items-center gap-2 px-6 sm:px-8 py-3 sm:py-4 bg-white text-aqua-primary font-bold text-sm sm:text-base rounded-xl hover:bg-aqua-pale hover:scale-105 transition-all duration-300 shadow-xl hover:shadow-2xl"
+            >
+              <span>Смотреть весь каталог</span>
+              <ArrowRight className="w-4 h-4 sm:w-5 sm:h-5" />
+            </button>
           </div>
 
           {/* Category Filters */}
           <div
-            className={`relative z-10 flex flex-wrap justify-center gap-3 transition-all duration-700 ${
+            className={`relative z-10 flex flex-wrap justify-center gap-2 sm:gap-3 transition-all duration-700 ${
               isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'
             }`}
             style={{ transitionDelay: '200ms' }}
@@ -118,36 +143,63 @@ export default function Catalog() {
               <button
                 key={category.id}
                 onClick={() => setActiveCategory(category.id)}
-                className={`flex items-center gap-2 px-5 py-3 rounded-full text-sm font-bold transition-all duration-300 group ${
+                className={`flex items-center gap-1.5 sm:gap-2 px-3 sm:px-4 md:px-5 py-2 sm:py-2.5 md:py-3 rounded-full text-xs sm:text-sm font-bold transition-all duration-300 group min-h-[40px] ${
                   activeCategory === category.id
                     ? 'bg-white/35 text-white shadow-xl scale-105 border border-white/50'
                     : 'bg-white/20 text-white/90 hover:bg-white/30 hover:text-white hover:scale-105 border border-white/30 shadow-md'
                 }`}
               >
-                <category.icon className={`w-4 h-4 transition-transform duration-300 ${
+                <category.icon className={`w-3.5 h-3.5 sm:w-4 sm:h-4 transition-transform duration-300 ${
                   activeCategory === category.id ? 'rotate-12 scale-110' : 'group-hover:rotate-12 group-hover:scale-110'
                 }`} />
-                {category.name}
+                <span className="whitespace-nowrap">{category.name}</span>
               </button>
             ))}
           </div>
         </div>
 
-        {/* Products Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
-          {filteredProducts.map((product, index) => (
-            <div
-              key={product.id}
-              onClick={() => navigate(`/product/${product.slug}`)}
-              className={`group bg-white border-2 border-white/40 rounded-2xl hover:border-white hover:shadow-xl transition-all cursor-pointer overflow-hidden ${
-                isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'
-              }`}
-              style={{
-                transitionDelay: `${Math.min(index * 50, 400)}ms`,
-                background: 'rgba(255, 255, 255, 0.15)',
-                backdropFilter: 'blur(10px)',
-              }}
-            >
+        {/* Products Carousel */}
+        <div className="relative">
+          {/* Navigation Buttons */}
+          <button
+            onClick={scrollPrev}
+            className="absolute left-0 top-1/2 -translate-y-1/2 z-10 w-10 h-10 sm:w-12 sm:h-12 rounded-full bg-white/90 backdrop-blur-sm shadow-xl flex items-center justify-center hover:bg-white hover:scale-110 transition-all duration-300 -translate-x-4 sm:-translate-x-6"
+            aria-label="Previous"
+          >
+            <ChevronLeft className="w-5 h-5 sm:w-6 sm:h-6 text-aqua-primary" />
+          </button>
+
+          <button
+            onClick={scrollNext}
+            className="absolute right-0 top-1/2 -translate-y-1/2 z-10 w-10 h-10 sm:w-12 sm:h-12 rounded-full bg-white/90 backdrop-blur-sm shadow-xl flex items-center justify-center hover:bg-white hover:scale-110 transition-all duration-300 translate-x-4 sm:translate-x-6"
+            aria-label="Next"
+          >
+            <ChevronRight className="w-5 h-5 sm:w-6 sm:h-6 text-aqua-primary" />
+          </button>
+
+          {/* Carousel Container */}
+          <div className="overflow-hidden" ref={emblaRef}>
+            <div className="flex gap-4 sm:gap-5 md:gap-6">
+              {filteredProducts.map((product, index) => {
+                const isFirstFour = index < 4;
+
+                return (
+                <div
+                  key={product.id}
+                  className="flex-[0_0_100%] sm:flex-[0_0_calc(50%-12px)] lg:flex-[0_0_calc(33.333%-16px)] xl:flex-[0_0_calc(25%-18px)] min-w-0"
+                >
+                  <div
+                    onClick={() => navigate(`/product/${product.slug}`)}
+                    className={`group border-2 border-white/50 rounded-2xl hover:border-white hover:shadow-xl transition-all cursor-pointer overflow-hidden h-full ${
+                      isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'
+                    }`}
+                    style={{
+                      transitionDelay: `${Math.min(index * 50, 400)}ms`,
+                      background: 'rgba(255, 255, 255, 0.2)',
+                      backdropFilter: 'blur(15px)',
+                      boxShadow: '0 8px 32px 0 rgba(0, 0, 0, 0.1)',
+                    }}
+                  >
 
               {/* Product Image */}
               <div className="relative aspect-[4/3] overflow-hidden">
@@ -166,28 +218,28 @@ export default function Catalog() {
               </div>
 
               {/* Product Content */}
-              <div className="p-4">
+              <div className="p-3 sm:p-4">
                 {/* Brand & Article */}
                 <div className="flex items-center justify-between mb-2">
-                  <span className="text-xs font-medium text-white bg-white/20 backdrop-blur-sm px-2 py-1 rounded border border-white/30">
+                  <span className={`text-[10px] sm:text-xs font-medium px-2 py-0.5 sm:py-1 rounded border ${isFirstFour ? 'text-white bg-white/20 border-white/40' : 'text-aqua-primary bg-aqua-pale border-aqua-primary/20'}`}>
                     {product.brand}
                   </span>
-                  <span className="text-xs text-white/80">
+                  <span className={`text-[10px] sm:text-xs ${isFirstFour ? 'text-white/80' : 'text-slate-600'}`}>
                     {product.article}
                   </span>
                 </div>
 
-                <h3 className="text-base font-semibold text-white mb-2 line-clamp-2 leading-snug drop-shadow-lg">
+                <h3 className={`text-sm sm:text-base font-semibold mb-2 line-clamp-2 leading-snug ${isFirstFour ? 'text-white' : 'text-slate-900'}`}>
                   {product.name}
                 </h3>
 
-                <p className="text-sm text-white/90 mb-3 line-clamp-2 drop-shadow-md">
+                <p className={`text-xs sm:text-sm mb-3 line-clamp-2 ${isFirstFour ? 'text-white/90' : 'text-slate-600'}`}>
                   {product.specs}
                 </p>
 
                 {/* Price */}
                 <div className="mb-3">
-                  <div className="text-xl font-bold text-white drop-shadow-lg">
+                  <div className={`text-lg sm:text-xl font-bold ${isFirstFour ? 'text-white' : 'text-slate-900'}`}>
                     {product.price.toLocaleString('ru-RU')} сом
                   </div>
                 </div>
@@ -201,118 +253,31 @@ export default function Catalog() {
                       e.stopPropagation();
                       navigate(`/product/${product.slug}`);
                     }}
-                    className="flex-1 text-xs bg-white/20 text-white border-white/40 hover:bg-white/30 backdrop-blur-sm"
+                    className="flex-1 text-[10px] sm:text-xs bg-white text-slate-700 border-slate-300 hover:bg-slate-50 hover:border-aqua-primary hover:text-aqua-primary min-h-[36px] sm:min-h-[40px] gap-1"
                   >
-                    <Info className="w-3.5 h-3.5" />
-                    Подробнее
+                    <Info className="w-3 h-3 sm:w-3.5 sm:h-3.5" />
+                    <span className="hidden xs:inline">Подробнее</span>
+                    <span className="xs:hidden">Инфо</span>
                   </Button>
 
                   <Button
                     size="sm"
                     onClick={(e) => handleWhatsAppOrder(e, product)}
-                    className="flex-1 text-xs bg-white/30 text-white border border-white/40 hover:bg-white/40 backdrop-blur-sm"
+                    className="flex-1 text-[10px] sm:text-xs bg-aqua-primary text-white hover:bg-aqua-deep min-h-[36px] sm:min-h-[40px] gap-1"
                   >
-                    <ShoppingCart className="w-3.5 h-3.5" />
+                    <ShoppingCart className="w-3 h-3 sm:w-3.5 sm:h-3.5" />
                     Заказать
                   </Button>
                 </div>
               </div>
-
+                  </div>
+                </div>
+                );
+              })}
             </div>
-          ))}
+          </div>
         </div>
 
-        {/* View All Button */}
-        <div
-          className={`text-center mt-12 transition-all duration-700 ${
-            isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'
-          }`}
-          style={{ transitionDelay: '600ms' }}
-        >
-          <style>{`
-            @keyframes subtle-glow {
-              0%, 100% {
-                box-shadow:
-                  0 2px 8px rgba(0, 0, 0, 0.08),
-                  0 4px 16px rgba(0, 136, 204, 0.12),
-                  inset 0 1px 0 rgba(255, 255, 255, 0.1);
-              }
-              50% {
-                box-shadow:
-                  0 4px 12px rgba(0, 0, 0, 0.1),
-                  0 8px 24px rgba(0, 136, 204, 0.18),
-                  inset 0 1px 0 rgba(255, 255, 255, 0.15);
-              }
-            }
-
-            .premium-catalog-button {
-              position: relative;
-              overflow: hidden;
-              background: linear-gradient(135deg, #0088CC 0%, #00BCD4 100%);
-              border: 1px solid rgba(255, 255, 255, 0.2);
-              animation: subtle-glow 4s ease-in-out infinite;
-              transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
-            }
-
-            .premium-catalog-button::before {
-              content: '';
-              position: absolute;
-              top: 0;
-              left: -100%;
-              width: 100%;
-              height: 100%;
-              background: linear-gradient(
-                90deg,
-                transparent,
-                rgba(255, 255, 255, 0.15),
-                transparent
-              );
-              transition: left 0.6s cubic-bezier(0.4, 0, 0.2, 1);
-            }
-
-            .premium-catalog-button:hover::before {
-              left: 100%;
-            }
-
-            .premium-catalog-button:hover {
-              transform: translateY(-2px);
-              box-shadow:
-                0 8px 20px rgba(0, 0, 0, 0.12),
-                0 12px 32px rgba(0, 136, 204, 0.25),
-                inset 0 1px 0 rgba(255, 255, 255, 0.2);
-              border-color: rgba(255, 255, 255, 0.3);
-            }
-
-            .premium-catalog-button:active {
-              transform: translateY(0);
-              box-shadow:
-                0 2px 8px rgba(0, 0, 0, 0.08),
-                0 4px 16px rgba(0, 136, 204, 0.15);
-            }
-
-            .button-text {
-              font-weight: 600;
-              letter-spacing: 0.02em;
-              text-shadow: 0 1px 2px rgba(0, 0, 0, 0.1);
-            }
-
-            .button-arrow {
-              transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-            }
-
-            .premium-catalog-button:hover .button-arrow {
-              transform: translateX(4px);
-            }
-          `}</style>
-
-          <button
-            onClick={() => navigate('/catalog')}
-            className="premium-catalog-button group relative px-12 py-5 text-lg text-white rounded-xl flex items-center gap-3 mx-auto"
-          >
-            <span className="button-text relative z-10">Смотреть весь каталог</span>
-            <ArrowRight className="button-arrow w-5 h-5 relative z-10" />
-          </button>
-        </div>
       </div>
 
       {/* Gradient Transition Overlay at Bottom */}

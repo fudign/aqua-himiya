@@ -102,7 +102,7 @@ export default function About() {
     <section
       id="about"
       ref={sectionRef}
-      className="relative py-20 lg:py-28 bg-gradient-to-br from-white via-slate-50 to-white overflow-hidden"
+      className="relative py-16 sm:py-20 lg:py-28 bg-gradient-to-br from-white via-slate-50 to-white overflow-hidden"
     >
       {/* Professional Background Effects */}
       <div className="absolute inset-0 overflow-hidden pointer-events-none">
@@ -156,17 +156,17 @@ export default function About() {
       <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Section Header */}
         <div
-          className={`text-center mb-16 transition-all duration-700 ${
+          className={`text-center mb-12 sm:mb-16 transition-all duration-700 ${
             isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'
           }`}
         >
-          <span className="inline-block px-4 py-1.5 rounded-full bg-aqua-pale text-aqua-primary text-sm font-medium mb-4">
+          <span className="inline-block px-4 py-1.5 rounded-full bg-aqua-pale text-aqua-primary text-xs sm:text-sm font-medium mb-3 sm:mb-4">
             О компании
           </span>
-          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold text-slate-900 mb-4">
+          <h2 className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-bold text-slate-900 mb-3 sm:mb-4 px-4 sm:px-0">
             <span className="text-gradient">Аква Химия</span> — надёжный партнёр
           </h2>
-          <p className="text-lg text-slate-600 max-w-3xl mx-auto">
+          <p className="text-base sm:text-lg text-slate-600 max-w-3xl mx-auto px-4 sm:px-0">
             С 2009 года мы специализируемся на поставках химии и оборудования для бассейнов.
             Наша цель — обеспечить клиентов качественной продукцией и профессиональной поддержкой.
           </p>
@@ -174,7 +174,7 @@ export default function About() {
 
         {/* Stats */}
         <div
-          className={`grid grid-cols-2 lg:grid-cols-4 gap-6 mb-20 transition-all duration-700 ${
+          className={`grid grid-cols-2 sm:grid-cols-4 gap-4 sm:gap-6 mb-16 sm:mb-20 transition-all duration-700 ${
             isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'
           }`}
           style={{ transitionDelay: '200ms' }}
@@ -182,22 +182,22 @@ export default function About() {
           {stats.map((stat, index) => (
             <div
               key={index}
-              className="text-center p-6 lg:p-8 rounded-3xl bg-gradient-to-br from-aqua-pale to-white border border-aqua-primary/10"
+              className="text-center p-4 sm:p-6 lg:p-8 rounded-2xl sm:rounded-3xl bg-gradient-to-br from-aqua-pale to-white border border-aqua-primary/10"
             >
-              <div className="text-4xl lg:text-5xl font-bold text-gradient mb-2">
+              <div className="text-3xl sm:text-4xl lg:text-5xl font-bold text-gradient mb-1 sm:mb-2">
                 <AnimatedCounter
                   value={stat.value}
                   suffix={stat.suffix}
                   isVisible={isVisible}
                 />
               </div>
-              <div className="text-sm lg:text-base text-slate-600">{stat.label}</div>
+              <div className="text-xs sm:text-sm lg:text-base text-slate-600">{stat.label}</div>
             </div>
           ))}
         </div>
 
         {/* Content Grid */}
-        <div className="grid lg:grid-cols-2 gap-12 items-center">
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 sm:gap-12 items-center">
           {/* Image */}
           <div
             className={`relative transition-all duration-700 ${

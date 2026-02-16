@@ -20,24 +20,9 @@ export default function WhatsAppFAB() {
 
   return (
     <>
-      <style>{`
-        @keyframes gentle-pulse {
-          0%, 100% {
-            box-shadow: 0 4px 20px rgba(37, 211, 102, 0.3);
-          }
-          50% {
-            box-shadow: 0 4px 30px rgba(37, 211, 102, 0.5);
-          }
-        }
-
-        .whatsapp-btn {
-          animation: gentle-pulse 2.5s ease-in-out infinite;
-        }
-      `}</style>
-
       <button
         onClick={handleClick}
-        className="whatsapp-btn fixed bottom-6 right-6 z-50 w-16 h-16 sm:w-20 sm:h-20 bg-[#25D366] hover:bg-[#20BA5A] text-white rounded-full transition-all duration-300 flex items-center justify-center group hover:scale-110 active:scale-95"
+        className="fixed bottom-6 right-6 z-50 w-16 h-16 sm:w-20 sm:h-20 bg-[#25D366] hover:bg-[#20BA5A] text-white rounded-full shadow-lg transition-all duration-300 flex items-center justify-center group hover:scale-110 active:scale-95"
         aria-label="Связаться через WhatsApp"
       >
         <WhatsAppIcon />

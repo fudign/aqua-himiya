@@ -11,7 +11,10 @@ export default function HomePage() {
       <Benefits />
       <Catalog />
       <About />
-      <Services />
+      {/* Hide Services on mobile */}
+      <div className="hidden md:block">
+        <Services />
+      </div>
     </main>
   );
 }

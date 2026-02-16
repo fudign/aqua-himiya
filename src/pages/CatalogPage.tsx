@@ -68,41 +68,41 @@ export default function CatalogPage() {
   );
 
   return (
-    <div className="min-h-screen bg-slate-50 pt-32 pb-20">
+    <div className="min-h-screen bg-slate-50 pt-24 sm:pt-28 md:pt-32 pb-16 sm:pb-20">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Header */}
-        <div className="mb-10">
+        <div className="mb-8 sm:mb-10">
           <Button
             variant="outline"
-            className="gap-2 mb-6 border-slate-300 hover:border-aqua-primary hover:text-aqua-primary transition-colors"
+            className="gap-2 mb-4 sm:mb-6 border-slate-300 hover:border-aqua-primary hover:text-aqua-primary transition-colors min-h-[44px]"
             onClick={() => navigate('/')}
           >
             <ChevronLeft className="w-4 h-4" />
             Назад
           </Button>
 
-          <h1 className="text-3xl lg:text-4xl font-bold text-slate-900 mb-2">
+          <h1 className="text-2xl sm:text-3xl lg:text-4xl font-bold text-slate-900 mb-2">
             Каталог продукции
           </h1>
-          <p className="text-base text-slate-600 mb-8">
+          <p className="text-sm sm:text-base text-slate-600 mb-6 sm:mb-8">
             Профессиональное оборудование и химия от ведущих производителей
           </p>
 
           {/* Search Bar - Professional */}
-          <div className="relative max-w-2xl mb-8">
+          <div className="relative max-w-2xl mb-6 sm:mb-8">
             <div className="relative bg-white rounded-lg shadow-sm border border-slate-200 focus-within:border-aqua-primary focus-within:ring-1 focus-within:ring-aqua-primary transition-all">
-              <Search className="absolute left-4 top-1/2 transform -translate-y-1/2 w-5 h-5 text-slate-400" />
+              <Search className="absolute left-3 sm:left-4 top-1/2 transform -translate-y-1/2 w-4 h-4 sm:w-5 sm:h-5 text-slate-400" />
               <input
                 type="text"
                 placeholder="Поиск по названию, артикулу, бренду..."
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
-                className="w-full pl-12 pr-12 py-3 rounded-lg focus:outline-none text-slate-900 placeholder:text-slate-400 bg-transparent"
+                className="w-full pl-10 sm:pl-12 pr-10 sm:pr-12 py-2.5 sm:py-3 rounded-lg focus:outline-none text-sm sm:text-base text-slate-900 placeholder:text-slate-400 bg-transparent min-h-[44px]"
               />
               {searchQuery && (
                 <button
                   onClick={() => setSearchQuery('')}
-                  className="absolute right-4 top-1/2 transform -translate-y-1/2 text-slate-400 hover:text-slate-600 transition-colors"
+                  className="absolute right-3 sm:right-4 top-1/2 transform -translate-y-1/2 text-slate-400 hover:text-slate-600 transition-colors min-h-[44px] px-2"
                 >
                   ✕
                 </button>
@@ -112,19 +112,19 @@ export default function CatalogPage() {
         </div>
 
         {/* Category Filters */}
-        <div className="flex flex-wrap gap-2 mb-8">
+        <div className="flex flex-wrap gap-2 mb-6 sm:mb-8">
           {categories.map((category) => (
             <button
               key={category.id}
               onClick={() => setActiveCategory(category.id)}
-              className={`flex items-center gap-2 px-4 py-2 rounded-lg text-sm font-medium transition-colors ${
+              className={`flex items-center gap-1.5 sm:gap-2 px-3 sm:px-4 py-2 rounded-lg text-xs sm:text-sm font-medium transition-colors min-h-[40px] ${
                 activeCategory === category.id
                   ? 'bg-aqua-primary text-white'
                   : 'bg-white text-slate-700 border border-slate-200 hover:border-aqua-primary hover:text-aqua-primary'
               }`}
             >
-              <category.icon className="w-4 h-4" />
-              {category.name}
+              <category.icon className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
+              <span className="whitespace-nowrap">{category.name}</span>
             </button>
           ))}
         </div>
@@ -137,12 +137,17 @@ export default function CatalogPage() {
         </div>
 
         {/* Products Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4 sm:gap-5 md:gap-6">
           {filteredProducts.map((product) => (
             <div
               key={product.id}
               onClick={() => navigate(`/product/${product.slug}`)}
-              className="group bg-white border border-slate-200 rounded-lg hover:border-aqua-primary hover:shadow-lg transition-all cursor-pointer overflow-hidden"
+              className="group border-2 border-white/50 rounded-2xl hover:border-white hover:shadow-xl transition-all cursor-pointer overflow-hidden"
+              style={{
+                background: 'rgba(255, 255, 255, 0.7)',
+                backdropFilter: 'blur(15px)',
+                boxShadow: '0 8px 32px 0 rgba(0, 0, 0, 0.08)',
+              }}
             >
               {/* Product Image */}
               <div className="relative aspect-[4/3] overflow-hidden bg-slate-50">
@@ -161,28 +166,28 @@ export default function CatalogPage() {
               </div>
 
               {/* Product Content */}
-              <div className="p-4">
+              <div className="p-3 sm:p-4">
                 {/* Brand & Article */}
                 <div className="flex items-center justify-between mb-2">
-                  <span className="text-xs font-medium text-aqua-primary bg-aqua-pale px-2 py-1 rounded">
+                  <span className="text-[10px] sm:text-xs font-medium text-aqua-primary bg-aqua-pale px-2 py-0.5 sm:py-1 rounded border border-aqua-primary/20">
                     {product.brand}
                   </span>
-                  <span className="text-xs text-slate-500">
+                  <span className="text-[10px] sm:text-xs text-slate-600">
                     {product.article}
                   </span>
                 </div>
 
-                <h3 className="text-base font-semibold text-slate-900 mb-2 line-clamp-2 leading-snug">
+                <h3 className="text-sm sm:text-base font-semibold text-slate-900 mb-2 line-clamp-2 leading-snug">
                   {product.name}
                 </h3>
 
-                <p className="text-sm text-slate-600 mb-3 line-clamp-2">
+                <p className="text-xs sm:text-sm text-slate-600 mb-3 line-clamp-2">
                   {product.specs}
                 </p>
 
                 {/* Price */}
                 <div className="mb-3">
-                  <div className="text-xl font-bold text-slate-900">
+                  <div className="text-lg sm:text-xl font-bold text-slate-900">
                     {product.price.toLocaleString('ru-RU')} сом
                   </div>
                 </div>
@@ -196,18 +201,19 @@ export default function CatalogPage() {
                       e.stopPropagation();
                       navigate(`/product/${product.slug}`);
                     }}
-                    className="flex-1 text-xs border-slate-300 text-slate-700 hover:border-aqua-primary hover:text-aqua-primary"
+                    className="flex-1 text-[10px] sm:text-xs bg-white text-slate-700 border-slate-300 hover:bg-slate-50 hover:border-aqua-primary hover:text-aqua-primary min-h-[36px] sm:min-h-[40px] gap-1"
                   >
-                    <Info className="w-3.5 h-3.5" />
-                    Подробнее
+                    <Info className="w-3 h-3 sm:w-3.5 sm:h-3.5" />
+                    <span className="hidden xs:inline">Подробнее</span>
+                    <span className="xs:hidden">Инфо</span>
                   </Button>
 
                   <Button
                     size="sm"
                     onClick={(e) => handleWhatsAppOrder(e, product)}
-                    className="flex-1 text-xs bg-aqua-primary text-white hover:bg-aqua-deep"
+                    className="flex-1 text-[10px] sm:text-xs bg-aqua-primary text-white hover:bg-aqua-deep min-h-[36px] sm:min-h-[40px] gap-1"
                   >
-                    <ShoppingCart className="w-3.5 h-3.5" />
+                    <ShoppingCart className="w-3 h-3 sm:w-3.5 sm:h-3.5" />
                     Заказать
                   </Button>
                 </div>

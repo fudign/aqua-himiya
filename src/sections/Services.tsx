@@ -93,7 +93,7 @@ export default function Services() {
     <section
       id="services"
       ref={sectionRef}
-      className="py-20 lg:py-28 relative overflow-hidden"
+      className="py-16 sm:py-20 lg:py-28 relative overflow-hidden"
       style={{
         background: 'linear-gradient(135deg, #005A9C 0%, #0088CC 50%, #00B3E6 100%)',
       }}
@@ -144,7 +144,7 @@ export default function Services() {
           </div>
 
           {/* Main heading with dramatic styling */}
-          <h2 className="text-4xl sm:text-5xl lg:text-6xl font-bold mb-6 relative inline-block">
+          <h2 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold mb-6 relative inline-block px-4 sm:px-0">
             {/* Gradient text with shadow */}
             <span
               className="relative z-10 block"
@@ -218,7 +218,7 @@ export default function Services() {
         </div>
 
         {/* Services Grid */}
-        <div className="grid md:grid-cols-2 gap-6 lg:gap-8">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-5 sm:gap-6 lg:gap-8">
           {services.map((service, index) => {
             // Alternating style for visual contrast
             const isEven = index % 2 === 0;
@@ -226,7 +226,7 @@ export default function Services() {
             return (
               <div
                 key={index}
-                className={`group relative p-8 rounded-3xl transition-all duration-500 ${
+                className={`group relative p-6 sm:p-8 rounded-2xl sm:rounded-3xl transition-all duration-500 ${
                   isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'
                 }`}
                 style={{
@@ -285,10 +285,10 @@ export default function Services() {
                 </div>
 
                 {/* Content */}
-                <h3 className="text-xl lg:text-2xl font-bold text-white mb-3 transition-colors duration-300">
+                <h3 className="text-lg sm:text-xl lg:text-2xl font-bold text-white mb-2 sm:mb-3 transition-colors duration-300">
                   {service.title}
                 </h3>
-                <p className="text-white/80 mb-6 leading-relaxed">
+                <p className="text-sm sm:text-base text-white/80 mb-4 sm:mb-6 leading-relaxed">
                   {service.description}
                 </p>
 
@@ -327,13 +327,13 @@ export default function Services() {
 
         {/* Bottom CTA */}
         <div
-          className={`mt-16 text-center transition-all duration-700 ${
+          className={`mt-12 sm:mt-16 text-center transition-all duration-700 ${
             isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'
           }`}
           style={{ transitionDelay: '600ms' }}
         >
           <div
-            className="inline-flex flex-col sm:flex-row items-center gap-6 p-8 rounded-3xl group transition-all duration-500"
+            className="inline-flex flex-col sm:flex-row items-center gap-4 sm:gap-6 p-6 sm:p-8 rounded-2xl sm:rounded-3xl group transition-all duration-500"
             style={{
               background: 'rgba(255, 255, 255, 0.15)',
               backdropFilter: 'blur(20px)',
@@ -344,17 +344,17 @@ export default function Services() {
               `,
             }}
           >
-            <div className="text-left">
-              <p className="text-white font-bold text-xl mb-2">
+            <div className="text-center sm:text-left">
+              <p className="text-white font-bold text-lg sm:text-xl mb-1 sm:mb-2">
                 Нужна консультация?
               </p>
-              <p className="text-white/90 text-base">
+              <p className="text-white/90 text-sm sm:text-base">
                 Напишите нам в WhatsApp — ответим за 5 минут
               </p>
             </div>
             <button
               onClick={handleWhatsAppClick}
-              className="group/btn relative px-8 py-4 rounded-xl font-bold text-base text-white overflow-hidden transition-all duration-300 hover:scale-105 active:scale-100 whitespace-nowrap"
+              className="group/btn relative px-6 sm:px-8 py-3 sm:py-4 rounded-xl font-bold text-sm sm:text-base text-white overflow-hidden transition-all duration-300 hover:scale-105 active:scale-100 whitespace-nowrap min-h-[48px] w-full sm:w-auto"
               style={{
                 background: 'linear-gradient(135deg, #25D366 0%, #128C7E 100%)',
                 boxShadow: '0 8px 24px rgba(37, 211, 102, 0.35)',
