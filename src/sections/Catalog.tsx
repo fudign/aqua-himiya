@@ -1,7 +1,6 @@
 import { useEffect, useRef, useState, useMemo, useCallback } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { ArrowRight, ShoppingCart, Info, Beaker, Filter, Droplet, Settings, Package, ChevronLeft, ChevronRight } from 'lucide-react';
-import { Button } from '@/components/ui/button';
 import { products as initialProducts } from '@/data/products';
 import type { Product } from '@/data/products';
 import useEmblaCarousel from 'embla-carousel-react';
