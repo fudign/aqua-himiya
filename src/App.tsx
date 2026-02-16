@@ -11,6 +11,7 @@ import AdminLogin from './pages/AdminLogin';
 import AdminProducts from './pages/AdminProducts';
 import AdminCategories from './pages/AdminCategories';
 import AdminAddProduct from './pages/AdminAddProduct';
+import AdminEditProduct from './pages/AdminEditProduct';
 import AdminSettings from './pages/AdminSettings';
 import './App.css';
 
@@ -67,6 +68,7 @@ function Layout() {
         <Route path="/admin/products" element={<AdminProducts />} />
         <Route path="/admin/categories" element={<AdminCategories />} />
         <Route path="/admin/add-product" element={<AdminAddProduct />} />
+        <Route path="/admin/edit-product/:id" element={<AdminEditProduct />} />
         <Route path="/admin/settings" element={<AdminSettings />} />
 
         {/* Redirect старых путей к новым */}

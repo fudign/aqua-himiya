@@ -151,6 +151,7 @@ const AdminProducts = () => {
                   <td className="px-6 py-4 text-right">
                     <div className="flex justify-end gap-2">
                       <button
+                        onClick={() => navigate(`/admin/edit-product/${product.id}`)}
                         className="text-blue-600 hover:text-blue-900 p-2 hover:bg-blue-50 rounded transition-colors"
                         title="Редактировать"
                       >
