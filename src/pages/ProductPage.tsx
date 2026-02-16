@@ -79,7 +79,7 @@ export default function ProductPage() {
             Главная
           </Link>
           <ChevronRight className="w-4 h-4" />
-          <Link to="/#catalog" className="hover:text-aqua-primary transition-colors">
+          <Link to="/catalog" className="hover:text-aqua-primary transition-colors">
             Каталог
           </Link>
           <ChevronRight className="w-4 h-4" />
@@ -192,14 +192,13 @@ export default function ProductPage() {
 
             {/* Actions */}
             <div className="flex gap-3">
-              <Button
-                size="lg"
+              <button
                 onClick={handleWhatsAppOrder}
-                className="flex-1 gap-2 bg-aqua-primary hover:bg-aqua-deep text-white"
+                className="flex-1 gap-2 bg-[#0E76BC] hover:bg-[#0A5A91] text-white shadow-lg hover:shadow-xl font-bold h-10 px-6 rounded-md inline-flex items-center justify-center transition-all"
               >
                 <ShoppingCart className="w-5 h-5" />
                 Заказать товар
-              </Button>
+              </button>
               <Button
                 variant="outline"
                 size="lg"
@@ -234,9 +233,9 @@ export default function ProductPage() {
           <h2 className="text-2xl lg:text-3xl font-bold text-slate-900 mb-8">Характеристики</h2>
           <div className="grid md:grid-cols-2 gap-x-12 gap-y-4">
             {Object.entries(product.characteristics).map(([key, value]) => (
-              <div key={key} className="flex justify-between items-center py-3 border-b border-slate-200">
-                <span className="text-slate-600">{key}</span>
-                <span className="font-medium text-slate-900">{value}</span>
+              <div key={key} className="flex justify-between items-start gap-4 py-3 border-b border-slate-200">
+                <span className="text-slate-600 whitespace-nowrap">{key}</span>
+                <span className="font-medium text-slate-900 text-right">{value}</span>
               </div>
             ))}
           </div>
@@ -297,7 +296,7 @@ export default function ProductPage() {
             variant="outline"
             size="lg"
             className="gap-2"
-            onClick={() => navigate('/#catalog')}
+            onClick={() => navigate('/catalog')}
           >
             <ChevronLeft className="w-5 h-5" />
             Вернуться в каталог

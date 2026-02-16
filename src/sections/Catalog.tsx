@@ -165,7 +165,7 @@ export default function Catalog() {
         </div>
 
         {/* Products Carousel */}
-        <div className="relative">
+        <div className="relative" style={{ zIndex: 30, position: 'relative' }}>
           {/* Navigation Buttons */}
           <button
             onClick={scrollPrev}
@@ -251,29 +251,40 @@ export default function Catalog() {
                 </div>
 
                 {/* Actions */}
-                <div className="flex gap-2">
-                  <Button
-                    variant="outline"
-                    size="sm"
+                <div className="flex gap-2" style={{ isolation: 'isolate', position: 'relative', zIndex: 30 }}>
+                  <button
                     onClick={(e) => {
                       e.stopPropagation();
                       navigate(`/product/${product.slug}`);
                     }}
-                    className="flex-1 text-[10px] sm:text-xs bg-white text-slate-700 border-slate-300 hover:bg-slate-50 hover:border-aqua-primary hover:text-aqua-primary min-h-[36px] sm:min-h-[40px] gap-1"
+                    className="flex-1 text-xs font-bold min-h-[40px] gap-1.5 inline-flex items-center justify-center rounded-md transition-all"
+                    style={{
+                      backgroundColor: '#FFFFFF',
+                      color: '#0D9488',
+                      border: '3px solid #0D9488',
+                      boxShadow: '0 10px 15px -3px rgba(0, 0, 0, 0.25)',
+                      fontWeight: '700',
+                      isolation: 'isolate',
+                    }}
                   >
-                    <Info className="w-3 h-3 sm:w-3.5 sm:h-3.5" />
-                    <span className="hidden xs:inline">Подробнее</span>
-                    <span className="xs:hidden">Инфо</span>
-                  </Button>
+                    <Info className="w-4 h-4" style={{ strokeWidth: 3 }} />
+                    <span>Подробнее</span>
+                  </button>
 
-                  <Button
-                    size="sm"
+                  <button
                     onClick={(e) => handleWhatsAppOrder(e, product)}
-                    className="flex-1 text-[10px] sm:text-xs bg-aqua-primary text-white hover:bg-aqua-deep min-h-[36px] sm:min-h-[40px] gap-1"
+                    className="flex-1 text-xs font-extrabold min-h-[40px] gap-1.5 inline-flex items-center justify-center rounded-md transition-all"
+                    style={{
+                      backgroundColor: '#1E88E5',
+                      color: '#FFFFFF',
+                      boxShadow: '0 10px 15px -3px rgba(0, 0, 0, 0.35)',
+                      fontWeight: '800',
+                      isolation: 'isolate',
+                    }}
                   >
-                    <ShoppingCart className="w-3 h-3 sm:w-3.5 sm:h-3.5" />
+                    <ShoppingCart className="w-4 h-4" style={{ strokeWidth: 3 }} />
                     Заказать
-                  </Button>
+                  </button>
                 </div>
               </div>
                   </div>
@@ -287,7 +298,7 @@ export default function Catalog() {
       </div>
 
       {/* Gradient Transition Overlay at Bottom */}
-      <div className="absolute bottom-0 left-0 right-0 h-48 bg-gradient-to-b from-transparent via-white/60 to-white pointer-events-none z-20" />
+      <div className="absolute bottom-0 left-0 right-0 h-48 bg-gradient-to-b from-transparent via-white/60 to-white pointer-events-none z-20" style={{ mixBlendMode: 'normal' }} />
     </section>
   );
 }
