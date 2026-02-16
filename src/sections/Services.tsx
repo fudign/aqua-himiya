@@ -128,21 +128,6 @@ export default function Services() {
             isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'
           }`}
         >
-          {/* Premium badge with glow */}
-          <div className="inline-flex items-center gap-2 px-5 py-2 rounded-full mb-6 group hover:scale-105 transition-all duration-300"
-            style={{
-              background: 'rgba(255, 255, 255, 0.15)',
-              backdropFilter: 'blur(10px)',
-              border: '1px solid rgba(255, 255, 255, 0.3)',
-              boxShadow: '0 4px 16px rgba(0, 0, 0, 0.1)',
-            }}
-          >
-            <div className="w-2 h-2 rounded-full bg-aqua-light animate-pulse-glow" />
-            <span className="text-white font-semibold text-sm tracking-wide">
-              НАШИ УСЛУГИ
-            </span>
-          </div>
-
           {/* Main heading with dramatic styling */}
           <h2 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold mb-6 relative inline-block px-4 sm:px-0">
             {/* Gradient text with shadow */}
