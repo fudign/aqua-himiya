@@ -120,9 +120,9 @@ export default function Catalog() {
             <span className="inline-block px-4 sm:px-5 py-1.5 sm:py-2 rounded-full bg-white/25 text-white text-xs sm:text-sm font-bold mb-4 sm:mb-6 border border-white/40 shadow-lg">
               Каталог продукции
             </span>
-            <h2 className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-bold text-gray-900 mb-3 sm:mb-4 px-2 sm:px-0 drop-shadow-lg" style={{ textShadow: '0 2px 8px rgba(0,0,0,0.1)' }}>
+            <h2 className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-bold text-white mb-3 sm:mb-4 px-2 sm:px-0 drop-shadow-2xl" style={{ textShadow: '0 4px 20px rgba(0,0,0,0.3)' }}>
               <span className="block mb-2">Кристально чистая вода -</span>
-              <span className="text-gray-900 drop-shadow-lg">это просто!</span>
+              <span className="text-white drop-shadow-2xl bg-gradient-to-r from-aqua-light to-aqua-bright bg-clip-text text-transparent" style={{ WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent' }}>это просто!</span>
             </h2>
             <p className="text-base sm:text-lg text-white/95 max-w-2xl mx-auto font-medium drop-shadow-lg px-4 sm:px-0 mb-6">
               Все необходимое для ухода за вашим бассейном в одном месте
