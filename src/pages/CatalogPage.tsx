@@ -19,7 +19,7 @@ export default function CatalogPage() {
   const [activeCategory, setActiveCategory] = useState('all');
   const [whatsappNumber, setWhatsappNumber] = useState('');
   const [searchQuery, setSearchQuery] = useState('');
-  const [products, setProducts] = useState<Product[]>(() => {
+  const [products] = useState<Product[]>(() => {
     // Инициализируем товары сразу при создании компонента
     const savedProducts = localStorage.getItem('adminProducts');
     return savedProducts ? JSON.parse(savedProducts) : initialProducts;
