@@ -235,17 +235,17 @@ export default function Catalog() {
                   </span>
                 </div>
 
-                <h3 className={`text-sm sm:text-base font-semibold mb-2 line-clamp-2 leading-snug ${isFirstFour ? 'text-white' : 'text-slate-900'}`}>
+                <h3 className="text-sm sm:text-base font-semibold mb-2 line-clamp-2 leading-snug text-slate-900">
                   {product.name}
                 </h3>
 
-                <p className={`text-xs sm:text-sm mb-3 line-clamp-2 ${isFirstFour ? 'text-white/90' : 'text-slate-600'}`}>
+                <p className="text-xs sm:text-sm mb-3 line-clamp-2 text-slate-600">
                   {product.specs}
                 </p>
 
                 {/* Price */}
                 <div className="mb-3">
-                  <div className={`text-lg sm:text-xl font-bold ${isFirstFour ? 'text-white' : 'text-slate-900'}`}>
+                  <div className="text-lg sm:text-xl font-bold text-slate-900">
                     {product.price.toLocaleString('ru-RU')} сом
                   </div>
                 </div>
