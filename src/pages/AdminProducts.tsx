@@ -73,6 +73,12 @@ const AdminProducts = () => {
           <h1 className="text-3xl font-bold text-gray-900">Товары</h1>
           <div className="flex gap-3">
             <button
+              onClick={() => navigate('/admin/bulk-images')}
+              className="px-4 py-2 bg-purple-600 text-white rounded-lg hover:bg-purple-700 transition-colors text-sm font-medium"
+            >
+              Массовая загрузка картинок
+            </button>
+            <button
               onClick={handleImportAll}
               className="px-4 py-2 bg-emerald-600 text-white rounded-lg hover:bg-emerald-700 transition-colors text-sm font-medium"
             >
