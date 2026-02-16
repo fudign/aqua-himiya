@@ -17,7 +17,6 @@ import {
 export default function ProductPage() {
   const { slug } = useParams<{ slug: string }>();
   const navigate = useNavigate();
-  const [products, setProducts] = useState<Product[]>([]);
   const [product, setProduct] = useState<Product | null>(null);
 
   const [selectedImage, setSelectedImage] = useState(0);
@@ -31,7 +30,6 @@ export default function ProductPage() {
     // Загружаем товары из localStorage или используем начальные
     const savedProducts = localStorage.getItem('adminProducts');
     const loadedProducts = savedProducts ? JSON.parse(savedProducts) : initialProducts;
-    setProducts(loadedProducts);
 
     // Находим текущий товар
     const foundProduct = loadedProducts.find((p: Product) => p.slug === slug);
