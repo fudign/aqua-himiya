@@ -162,11 +162,8 @@ export default function Services() {
             <span
               className="relative z-10 block mt-2"
               style={{
-                background: 'linear-gradient(135deg, #66D4FF 0%, #00B3E6 100%)',
-                WebkitBackgroundClip: 'text',
-                WebkitTextFillColor: 'transparent',
-                backgroundClip: 'text',
-                filter: 'drop-shadow(0 4px 16px rgba(102, 212, 255, 0.5))',
+                color: '#FFFFFF',
+                textShadow: '0 2px 12px rgba(0, 0, 0, 0.5), 0 0 30px rgba(102, 212, 255, 0.4)',
               }}
             >
               обслуживание
@@ -174,12 +171,12 @@ export default function Services() {
 
             {/* Decorative underline */}
             <div
-              className="absolute -bottom-3 left-1/2 -translate-x-1/2 h-1 rounded-full animate-gradient-shift"
+              className="absolute -bottom-3 left-1/2 -translate-x-1/2 h-1.5 rounded-full animate-gradient-shift"
               style={{
                 width: '60%',
-                background: 'linear-gradient(90deg, transparent, #66D4FF, #00B3E6, #66D4FF, transparent)',
+                background: 'linear-gradient(90deg, transparent, #FFFFFF, #66D4FF, #FFFFFF, transparent)',
                 backgroundSize: '200% 100%',
-                boxShadow: '0 0 20px rgba(102, 212, 255, 0.5)',
+                boxShadow: '0 0 30px rgba(255, 255, 255, 0.7), 0 2px 8px rgba(0, 0, 0, 0.4)',
               }}
             />
           </h2>
@@ -187,20 +184,17 @@ export default function Services() {
           {/* Enhanced subtitle with better contrast */}
           <div className="relative max-w-3xl mx-auto">
             <p
-              className="text-lg sm:text-xl font-medium leading-relaxed relative z-10"
+              className="text-lg sm:text-xl font-semibold leading-relaxed relative z-10"
               style={{
-                color: 'rgba(255, 255, 255, 0.95)',
-                textShadow: '0 2px 8px rgba(0, 0, 0, 0.3)',
+                color: '#FFFFFF',
+                textShadow: '0 2px 12px rgba(0, 0, 0, 0.6), 0 0 20px rgba(0, 0, 0, 0.3)',
               }}
             >
               Полный спектр услуг —{' '}
               <span
                 className="font-bold"
                 style={{
-                  background: 'linear-gradient(90deg, #66D4FF, #FFFFFF)',
-                  WebkitBackgroundClip: 'text',
-                  WebkitTextFillColor: 'transparent',
-                  backgroundClip: 'text',
+                  color: '#FFFFFF',
                 }}
               >
                 от консультации до сервисного обслуживания
