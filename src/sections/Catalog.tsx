@@ -2,7 +2,8 @@ import { useEffect, useRef, useState, useMemo, useCallback } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { ArrowRight, ShoppingCart, Info, Beaker, Filter, Droplet, Settings, Package, ChevronLeft, ChevronRight } from 'lucide-react';
 import { Button } from '@/components/ui/button';
-import { products } from '@/data/products';
+import { products as initialProducts } from '@/data/products';
+import type { Product } from '@/data/products';
 import useEmblaCarousel from 'embla-carousel-react';
 
 const categories = [
@@ -19,6 +20,7 @@ export default function Catalog() {
   const [isVisible, setIsVisible] = useState(false);
   const [activeCategory, setActiveCategory] = useState('all');
   const [whatsappNumber, setWhatsappNumber] = useState('');
+  const [products, setProducts] = useState<Product[]>([]);
   const sectionRef = useRef<HTMLElement>(null);
 
   // Embla Carousel setup
@@ -57,6 +59,14 @@ export default function Catalog() {
   }, []);
 
   useEffect(() => {
+    // Загружаем товары из localStorage или используем начальные
+    const savedProducts = localStorage.getItem('adminProducts');
+    if (savedProducts) {
+      setProducts(JSON.parse(savedProducts));
+    } else {
+      setProducts(initialProducts);
+    }
+
     // Загружаем номер WhatsApp из настроек
     const settings = localStorage.getItem('siteSettings');
     if (settings) {

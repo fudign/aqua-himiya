@@ -2,7 +2,8 @@ import { useState, useMemo, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { ShoppingCart, Info, Beaker, Filter, Droplet, Settings, Package, ChevronLeft, Search } from 'lucide-react';
 import { Button } from '@/components/ui/button';
-import { products } from '@/data/products';
+import { products as initialProducts } from '@/data/products';
+import type { Product } from '@/data/products';
 
 const categories = [
   { id: 'all', name: 'Все товары', icon: Package },
@@ -18,10 +19,19 @@ export default function CatalogPage() {
   const [activeCategory, setActiveCategory] = useState('all');
   const [whatsappNumber, setWhatsappNumber] = useState('');
   const [searchQuery, setSearchQuery] = useState('');
+  const [products, setProducts] = useState<Product[]>([]);
 
   useEffect(() => {
     // Прокрутка наверх при открытии страницы каталога
     window.scrollTo(0, 0);
+
+    // Загружаем товары из localStorage или используем начальные
+    const savedProducts = localStorage.getItem('adminProducts');
+    if (savedProducts) {
+      setProducts(JSON.parse(savedProducts));
+    } else {
+      setProducts(initialProducts);
+    }
   }, []);
 
   useEffect(() => {

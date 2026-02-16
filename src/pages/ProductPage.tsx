@@ -1,6 +1,7 @@
 import { useState, useEffect } from 'react';
 import { useParams, Link, useNavigate } from 'react-router-dom';
-import { products } from '@/data/products';
+import { products as initialProducts } from '@/data/products';
+import type { Product } from '@/data/products';
 import { Button } from '@/components/ui/button';
 import {
   ShoppingCart,
@@ -16,7 +17,8 @@ import {
 export default function ProductPage() {
   const { slug } = useParams<{ slug: string }>();
   const navigate = useNavigate();
-  const product = products.find((p) => p.slug === slug);
+  const [products, setProducts] = useState<Product[]>([]);
+  const [product, setProduct] = useState<Product | null>(null);
 
   const [selectedImage, setSelectedImage] = useState(0);
   const [quantity, setQuantity] = useState(1);
@@ -25,6 +27,15 @@ export default function ProductPage() {
   useEffect(() => {
     // Прокрутка наверх при открытии страницы товара
     window.scrollTo(0, 0);
+
+    // Загружаем товары из localStorage или используем начальные
+    const savedProducts = localStorage.getItem('adminProducts');
+    const loadedProducts = savedProducts ? JSON.parse(savedProducts) : initialProducts;
+    setProducts(loadedProducts);
+
+    // Находим текущий товар
+    const foundProduct = loadedProducts.find((p: Product) => p.slug === slug);
+    setProduct(foundProduct || null);
   }, [slug]);
 
   useEffect(() => {
